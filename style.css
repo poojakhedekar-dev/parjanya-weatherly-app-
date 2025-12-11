@@ -1,0 +1,386 @@
+/* ========== Variables (mobile-first) ========== */
+:root {
+  --bg-1: #bcd7e8;
+  --bg-2: #88b2d2;
+  --accent: #5a88b1;
+  --glass-bg: rgba(255,255,255,0.10);
+  --glass-border: rgba(255,255,255,0.20);
+  --text-1: #ffffff;
+  --muted: rgba(241,241,241,0.9);
+  --radius: 18px;
+  --container-width: 1300px;
+  --shadow: 0 15px 40px rgba(0,0,0,0.25);
+  --transition: 250ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* Reset */
+* { box-sizing: border-box; margin:0; padding:0; }
+html, body { height:100%; }
+
+/* Background */
+body {
+  font-family:"Poppins", Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  color: var(--text-1);
+  background:
+    url('images/flower.jpg') center/cover no-repeat fixed,
+    linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  overflow-x:hidden;
+  min-height: 100vh;
+
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(3px);
+  z-index:0;
+}
+
+.page {
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:var(--container-width);
+  padding:20px 15px 40px;
+}
+
+/* ================== HEADER ================== */
+.brand {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:35px;
+
+  padding:32px 40px;
+  margin-bottom:40px;
+  border-radius:30px;
+
+  background: 
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.25),
+      rgba(255,255,255,0.10)
+    );
+  backdrop-filter: blur(20px);
+  border:1px solid rgba(255,255,255,0.30);
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  animation: headerGlow 4s infinite alternate ease-in-out,
+             slideDown 0.8s ease-out;
+}
+
+@keyframes headerGlow {
+  0% { box-shadow:0 10px 30px rgba(0,0,0,0.35); }
+  100% { box-shadow:0 10px 50px rgba(90,136,177,0.45); }
+}
+@keyframes slideDown {
+  0% { opacity:0; transform:translateY(-35px); }
+  100% { opacity:1; transform:translateY(0); }
+}
+
+.brand-logo {
+  width: clamp(90px, 15vw, 145px);
+  height: clamp(90px, 15vw, 145px);
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid rgba(255,255,255,0.9);
+  box-shadow:0 12px 28px rgba(0,0,0,0.45);
+  transition:0.35s ease;
+}
+.brand-logo:hover {
+  transform:scale(1.08) rotate(-4deg);
+}
+
+.brand-text {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:10px;
+}
+
+.site-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight:900;
+  color:#fff;
+  text-shadow: 3px 4px 12px rgba(0,0,0,0.55);
+  letter-spacing:1px;
+}
+.site-sub {
+  font-size: clamp(0.9rem, 2.2vw, 1.28rem);
+  font-weight:500;
+  color: #e8f3ff;
+  opacity:0.95;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.35);
+}
+
+/* ================== CARDS ================== */
+.glass {
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  border:1px solid var(--glass-border);
+  padding:25px;
+  box-shadow: var(--shadow);
+  transition:0.3s ease;
+}
+.glass:hover { transform:translateY(-4px); }
+
+/* ================== GRID ================== */
+.card-grid {
+  display:grid;
+  gap:22px;
+  grid-template-columns: 1fr; /* Default mobile */
+}
+
+/* Larger screens → Time left, Weather right */
+@media (min-width: 900px) {
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ================== TIME CARD ================== */
+.time-card {
+  text-align:center;
+}
+.big-day {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight:700;
+}
+.big-date {
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  opacity:0.9;
+}
+.big-time {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  font-weight:800;
+  margin:10px 0;
+}
+.current-location {
+  opacity:0.85;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+}
+
+/* ================== WEATHER CARD ================== */
+.weather-head {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.icon-wrap {
+  width: clamp(60px, 12vw, 85px);
+  height: clamp(60px, 12vw, 85px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:15px;
+  background:rgba(255,255,255,0.08);
+}
+.weather-icon {
+  width: clamp(45px, 10vw, 70px);
+}
+.temp {
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  font-weight:800;
+}
+.condition {
+  opacity:0.9;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+}
+.location {
+  opacity:0.8;
+  margin-top:5px;
+  font-size: clamp(0.8rem, 1.8vw, 1rem);
+}
+
+.extra-info {
+  margin-top:14px;
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.extra-info p {
+  padding:8px 12px;
+  background:rgba(255,255,255,0.04);
+  border-radius:10px;
+}
+
+/* ================== SEARCH CARD ================== */
+.search-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap; /* keep in one line always */
+  width: 100%;
+}
+
+.input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.search-card input {
+  flex: 1;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  outline: none;
+  font-size: 1.1rem;
+}
+
+.search-card input::placeholder {
+  color: rgba(255,255,255,0.95);
+  opacity: 1;
+}
+
+
+.btn {
+  background:#fff;
+  color:var(--accent);
+  padding:14px 22px;
+  border:none;
+  border-radius:12px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+.btn:hover { transform:translateY(-3px); }
+
+/* ================== FOOTER ================== */
+.footer {
+  margin-top:25px;
+  text-align:center;
+  font-size:1rem;
+  opacity:0.9;
+}
+
+/* ================== FIX RIGHT EDGE CUT ON SMALL MOBILES ================== */
+@media (max-width: 500px) {
+
+  /* Remove extra body padding */
+  body {
+    padding: 10px;
+    overflow-x: hidden;
+  }
+
+  /* Reduce page padding */
+  .page {
+    padding: 10px 0 30px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Ensure cards never exceed screen width */
+  .card,
+  .glass {
+    width: 100%;
+    padding: 18px;
+    box-sizing: border-box;
+  }
+
+  /* Search bar fix */
+  .search-inner {
+    gap: 8px;
+  }
+
+  .input-wrap {
+    padding: 10px;
+  }
+
+  /* Prevent input overflowing the container */
+  .search-card input {
+    min-width: 0;
+  }
+
+  /* Brand header fix */
+  .brand {
+    padding: 18px;
+  }
+
+}
+
+  .brand {
+    padding:20px;
+    gap:15px;
+  }
+
+
+/* ================== RESPONSIVE FIX FOR CARDS ================== */
+/* Ensures time + weather cards are perfectly responsive */
+
+/* For devices below 600px */
+@media (max-width: 600px) {
+
+  .card-grid {
+    grid-template-columns: 1fr !important; /* stack vertically */
+    gap: 20px;
+  }
+
+  /* Make card padding smaller on tiny screens */
+  .glass {
+    padding: 18px;
+  }
+
+  /* Time card text adjustments */
+  .big-day {
+    font-size: 1.4rem;
+  }
+  .big-time {
+    font-size: 2rem;
+  }
+  .current-location {
+    font-size: 0.9rem;
+  }
+
+  /* Weather Section */
+  .weather-head {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .weather-icon {
+    width: 50px;
+  }
+  .temp {
+    font-size: 2.2rem;
+  }
+
+  /* Extra info makes tighter layout on small screens */
+  .extra-info {
+    font-size: 0.95rem;
+    gap: 8px;
+  }
+}
+
+/* For very small phones below 400px 
+@media (max-width: 400px) {
+  .weather-head {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .icon-wrap {
+    width: 65px;
+    height: 65px;
+  }
+
+  .temp {
+    font-size: 1.9rem;
+  }
+} */
+

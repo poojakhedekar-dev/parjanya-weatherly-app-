@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> 🌦️Parjanya Weatherly|Weather App</title>
+
+  <!-- Theme color for mobile address bar -->
+  <meta name="theme-color" content="#5a88b1" />
+
+  <link rel="icon"  href="images/applogo.jpeg">
+<link rel="apple-touch-icon" href="images/applogo.jpeg">
+
+
+  <!-- Poppins font -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <main class="page">
+    <div class="content">
+    <header class="brand">
+  
+    <!-- Logo -->
+    <img src="images/logoparjanya.png" alt="Parjanya Logo" class="brand-logo">
+
+    <!-- Title & Tagline -->
+    <div class="brand-text">
+      <h1 class="site-title">Parjanya Weatherly</h1>
+      <p class="site-sub">Accurate Weather, Anytime. Anywhere.</p>
+    </div>
+  
+</header>
+
+
+
+    <section class="card-grid">
+
+      <!-- TIME CARD -->
+      <article class="card time-card glass" aria-label="Local time">
+        <div class="time-top">
+          <div id="day" class="big-day"></div>
+          <div id="date" class="big-date"></div>
+        </div>
+
+        <div class="time-center">
+          <div id="time" class="big-time"></div>
+          <div id="current-location" class="current-location">Current Location: --</div>
+        </div>
+      </article>
+
+      <!-- WEATHER CARD -->
+      <article class="card weather-card glass" aria-label="Current weather">
+        <div class="weather-head">
+          <div class="icon-wrap">
+            <img id="weather-icon" class="weather-icon" alt="Weather icon" />
+          </div>
+
+          <div class="temp-wrap">
+            <div id="temp" class="temp">--°C</div>
+            <div id="condition" class="condition">--</div>
+            <div id="location" class="location">--</div>
+          </div>
+        </div>
+
+        <div class="extra-info" aria-hidden="false">
+          <p id="feels">Feels Like: --°C</p>
+          <p id="humidity">Humidity: --%</p>
+          <p id="wind">Wind: -- km/h</p>
+        </div>
+      </article>
+
+      <!-- SEARCH (full width) -->
+      <div class="card search-card glass" role="search">
+        <div class="search-inner">
+          <label for="cityInput" class="visually-hidden">Search Weather Of  Any City </label>
+          <div class="input-wrap">
+            <span class="search-emoji" aria-hidden="true">🔍</span>
+            <input type="text" id="cityInput" placeholder="Search city, e.g. Mumbai" />
+          </div>
+          <button id="searchBtn" class="btn">Search</button>
+        </div>
+      </div>
+
+      <!-- SEARCH RESULTS -->
+      <div id="search-result" class="card search-result glass" style="display:none;">
+        <div class="search-result-inner">
+          <img id="search-weather-icon" class="weather-icon" alt="Search weather icon" />
+          <div>
+            <div id="search-temp" class="temp">--°C</div>
+            <div id="search-condition" class="condition">--</div>
+            <div id="search-location" class="location">--</div>
+          </div>
+        </div>
+
+        <div class="extra-info">
+          <p id="search-feels">Feels Like: --°C</p>
+          <p id="search-humidity">Humidity: --%</p>
+          <p id="search-wind">Wind: -- km/h</p>
+        </div>
+      </div>
+
+    </section>
+</div>
+
+
+<footer class="footer glass">
+  <p>🌦️© 2025 PARJANYA Weatherly • Crafted by Pooja Khedekar</p>
+</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
